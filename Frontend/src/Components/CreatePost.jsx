@@ -107,7 +107,7 @@ const CreatePost = () => {
     <div className="w-full ">
       <div>
         <div
-          className={`border-b p-4 ${isLight ? "border-slate-800" : "border-slate-200"} bg-white/5`}
+          className={`border-b p-4 ${isLight ? "border-slate-700" : "border-slate-200"}`}
         >
           <div className="flex gap-3">
             <Link to={`/profile/${user?._id}`}>

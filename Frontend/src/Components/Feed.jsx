@@ -11,15 +11,15 @@ const Feed = () => {
   const dispatch = useDispatch();
 
   return (
-    <div className="mx-auto flex   w-full flex-col">
+    <div className={`flex min-h-full w-full flex-col py-4 ${isLight ? "bg-slate-950/90" : "bg-white/80"}`}>
       <div
-        className={`border-b px-4 py-4 ${
+        className={`flex-1 rounded-2xl border ${
           isLight
-            ? "border-slate-800 bg-slate-950"
-            : " border-slate-200 bg-white"
+            ? "border-slate-700 bg-white/5 text-white"
+            : "border-slate-200 bg-white text-slate-950"
         }`}
       >
-        <div className="flex flex-col">
+        <div className="flex flex-col border-b border-inherit p-4">
           <h1 className="text-2xl font-black">Home</h1>
           <p
             className={`text-sm ${isLight ? "text-slate-400" : "text-slate-500"}`}
@@ -30,20 +30,10 @@ const Feed = () => {
             />
           </p>
         </div>
-      </div>
 
-      <div
-        className={`border-x ${
-          isLight
-            ? " border-slate-800 bg-slate-950"
-            : "border-slate-200 bg-white"
-        }`}
-      >
         <div
-          className={`sticky top-0 z-30 grid grid-cols-2 border-b backdrop-blur-xl ${
-            isLight
-              ? "border-slate-800 bg-slate-950/90 "
-              : "border-slate-200 bg-white/90"
+          className={`sticky top-0 z-30 grid grid-cols-2 border-b border-inherit backdrop-blur-xl ${
+            isLight ? "bg-slate-900/90" : "bg-white/90"
           }`}
         >
           <button
