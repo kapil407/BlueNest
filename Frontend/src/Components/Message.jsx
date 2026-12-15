@@ -101,7 +101,7 @@ const Message = () => {
   }
 
   return (
-    <div className="fixed inset-y-0 left-1/2 z-10 flex w-full max-w-3xl -translate-x-1/2 flex-col border-x border-gray-700 bg-white shadow-xl h-dvh lg:screen lg:w-[55%]">
+    <div className="fixed inset-y-0 left-1/2 z-10 flex max-w-3xl -translate-x-1/2 flex-col border-x border-gray-700 bg-white shadow-xl h-screen w-[55%]">
       {/* Header */}
       <div
         className={`flex items-center gap-3 border-b px-4 py-3 ${theme == "light" ? " border-gray-700 bg-black text-white" : "border-gray-200 bg-white text-gray-950"}`}
@@ -144,15 +144,15 @@ const Message = () => {
                 }`}
               >
                 <div
-                  className={`max-w-[78%] rounded-2xl lg:px-2 lg:py-1 px-2 py-1 text-left shadow-sm ${
+                  className={`max-w-[78%] rounded-2xl px-2 py-1 text-left shadow-sm ${
                     msg?.senderId === userId
-                      ? "rounded-br-md bg-blue-400 text-slate-800 font-black text-sm text-sm lg:text-xl"
+                      ? "rounded-br-md bg-blue-400 text-slate-800 font-black text-xl"
                       : theme == "light"
                         ? "rounded-bl-md bg-gray-800  text-slate-400 font-black "
                         : "rounded-bl-md bg-gray-800 text-white ring-1 font-black ring-gray-200"
                   }`}
                 >
-                  <div className="break-words whitespace-pre-wrap text-sm lg:text-xl leading-relaxed">
+                  <div className="break-words whitespace-pre-wrap text-xl leading-relaxed">
                     {msg?.message}
                   </div>
                   <span
@@ -175,7 +175,7 @@ const Message = () => {
 
       {/* Input Box */}
       <div
-        className={`flex items-center gap-1 border-t lg:px-4 lg:py-3 pl-1  pt-1 pb-1 pr-2 ${theme == "light" ? "border-gray-700 bg-black" : "border-gray-200 bg-white"}`}
+        className={`flex items-center gap-1 border-t px-4 py-3 ${theme == "light" ? "border-gray-700 bg-black" : "border-gray-200 bg-white"}`}
       >
         <input
           type="text"
@@ -187,7 +187,7 @@ const Message = () => {
         <button
           type="button"
           onClick={() => sendmessages()}
-          className="lg:h-12 lg:min-w-24 h-10  rounded-full bg-blue-600 px-5 font-medium text-white transition hover:bg-blue-700"
+          className="h-12 min-w-24 rounded-full bg-blue-600 px-5 font-medium text-white transition hover:bg-blue-700"
         >
           Send
         </button>

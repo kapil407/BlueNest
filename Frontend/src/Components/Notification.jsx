@@ -17,14 +17,14 @@ const NotificationComponent = () => {
         <Typewriter word="Your latest updates are here." />
       </h1>
       <div
-        className={`flex h-full w-full flex-col  lg:w-[50%] lg:h-[70%]  text-white  lg:border-b border-slate-700   text-xl font-black 
+        className={`flex flex-col w-[50%] h-[70%] text-white border-b border-slate-700 text-xl font-black
                    `}
         style={{
           backgroundImage: `url(/notifi.jpg)`,
           backgroundSize: "cover",
         }}
       >
-        <div className="flex items-center gap-4 w-full py-2 lg:h-[20%] px-2 border-b border-white/50   text-xl font-black ">
+        <div className="flex items-center gap-4 w-full py-2 h-[20%] px-2 border-b border-white/50 text-xl font-black ">
           <Link to="/">
             <FaLongArrowAltLeft size={20} className="cursor-pointer" />
           </Link>

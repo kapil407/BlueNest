@@ -52,11 +52,11 @@ const ChangeEmailAndPasswordComponent = () => {
   return (
     <div
       className={`fixed h-full z-50 inset-0  backdrop-blur-sm w-full flex flex-col text-white  items-center justify-center
-        ${islight ? "   text-white " : " lg:text-lg text-xl "}
+        ${islight ? " text-white " : " text-lg "}
         `}
     >
       <h1
-        className="text-xl mb-2 lg:mb-[3%] font-bold bg-cover bg-center bg-clip-text text-transparent"
+        className="text-xl mb-[3%] font-bold bg-cover bg-center bg-clip-text text-transparent"
         style={{
           backgroundImage: `url(/textImage3.avif)`,
         }}
@@ -65,11 +65,11 @@ const ChangeEmailAndPasswordComponent = () => {
           word="Manage your email, password"
           speedText={200}
           speedDelete={100}
-          className="text-2xl lg:text-5xl"
+          className=" text-5xl"
         />
       </h1>
       <div
-        className={`flex h-full w-full flex-col  lg:w-[50%] lg:h-[70%]  lg:rounded-xl object-cover   lg:border border-slate-700   text-xl font-black
+        className={`flex flex-col w-[50%] h-[70%] rounded-xl object-cover border border-slate-700 text-xl font-black
               `}
         style={{
           backgroundImage: `url(/Image.jpg)`,
@@ -77,7 +77,7 @@ const ChangeEmailAndPasswordComponent = () => {
           backgroundPosition: "center",
         }}
       >
-        <div className="flex items-center gap-3 py-2 lg:w-full border-b   px-2 lg:h-[20%]  border-slate-700   text-2xl font-black ">
+        <div className="flex items-center gap-3 py-2 w-full border-b px-2 h-[20%] border-slate-700 text-2xl font-black ">
           <Link to={`/setting`}>
             <FaLongArrowAltLeft size={20} className="cursor-pointer " />
           </Link>
@@ -88,14 +88,14 @@ const ChangeEmailAndPasswordComponent = () => {
           <input
             type="email"
             placeholder="Enter your new email"
-            className="p-2 border border-white/50 lg:text-2xl bg-transparent backdrop-blur-xs rounded-xl w-85 lg:w-[50%] text-white outline-none "
+            className="p-2 border border-white/50 text-2xl bg-transparent backdrop-blur-xs rounded-xl w-[50%] text-white outline-none "
           />
 
-          <div className="flex items-center rounded-xl  gap-2 border border-white/50 lg:w-[50%] px-1 justify-between">
+          <div className="flex items-center rounded-xl gap-2 border border-white/50 w-[50%] px-1 justify-between">
             <input
               type={`${seen}`}
               placeholder="Enter your new password"
-              className="p-2  lg:text-2xl  bg-transparent backdrop-blur-xs text-white outline-none "
+              className="p-2 text-2xl bg-transparent backdrop-blur-xs text-white outline-none "
             />
             <span
               onClick={seenHandler}
@@ -105,7 +105,7 @@ const ChangeEmailAndPasswordComponent = () => {
             </span>
           </div>
           <button
-            className="p-2 bg-blue-500 text-white rounded-3xl hover:bg-blue-800 w-75 lg:w-[50%] cursor-pointer"
+            className="p-2 bg-blue-500 text-white rounded-3xl hover:bg-blue-800 w-[50%] cursor-pointer"
             onClick={changeEmailHandler}
           >
             Update Settings

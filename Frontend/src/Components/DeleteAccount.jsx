@@ -31,7 +31,7 @@ const DeleteAccountComponent = () => {
   };
   return (
     <>
-      <div className="  fixed w-full  lg:w-[72%] h-full insite-0 z-50 backdrop-blur-sm  ">
+      <div className=" fixed w-[72%] h-full insite-0 z-50 backdrop-blur-sm ">
         <Link to="/setting" className="flex items-center">
           <FaLongArrowAltLeft className="ml-4 mt-4 cursor-pointer" size={25} />
           <p>Back</p>
@@ -40,7 +40,7 @@ const DeleteAccountComponent = () => {
         <div className="flex flex-col items-center justify-center h-full">
           <img src="/danger.png" alt="danger" className="w-30 h-30" />
           <h1
-            className={`lg:mb-10 lg:text-xl  ml-6  font-black px-2 py-1 lg:px-4 lg:py-2 rounded-xl  lg:mx-4
+            className={`mb-10 text-xl font-black px-4 py-2 rounded-xl mx-4
                 ${isLight ? "text-white" : "text-black"}
                 `}
           >
@@ -52,7 +52,7 @@ const DeleteAccountComponent = () => {
           <div className="h-[30%] mt-4">
             <button
               onClick={deleteHandler}
-              className="border border-slate-400 lg:py-2 px-2 py-1 hover:bg-red-600 lg:px-6 cursor-pointer bg-red-500 rounded-xl"
+              className="border border-slate-400 py-2 hover:bg-red-600 px-6 cursor-pointer bg-red-500 rounded-xl"
             >
               Delete Account
             </button>

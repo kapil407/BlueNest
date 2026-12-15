@@ -274,7 +274,7 @@ function Profile() {
             {profile?._id === user?._id ? (
               <>
                 <Link to={"/profile/EditeProfile"}>
-                  <button className="bg-blue-500 lg:font-black text-white px-9 py-2 mr-2 rounded-3xl cursor-pointer">
+                  <button className="bg-blue-500 font-black text-white px-9 py-2 mr-2 rounded-3xl cursor-pointer">
                     Edit Profile
                   </button>
                 </Link>
@@ -284,7 +284,7 @@ function Profile() {
                 
                 <button
                   onClick={followAndUnfollowHandler}
-                  className={` lg:px-4 lg:py-2 lg:mr-2 px-3 py-2 rounded-3xl  cursor-pointer ${theme == "light" ? "bg-gray-400 text-black " : "bg-black text-white"}`}
+                  className={` px-4 py-2 mr-2 rounded-3xl cursor-pointer ${theme == "light" ? "bg-gray-400 text-black " : "bg-black text-white"}`}
                 >
                   {user?.following?.includes(id.toString())
                     ? "following"

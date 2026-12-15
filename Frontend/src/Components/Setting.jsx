@@ -50,32 +50,32 @@ const SettingComponent = () => {
     <div className={` w-full h-full backdrop-blur-sm bg-transparent inset-0 z-50 fixed  flex flex-col items-center justify-center
         ${islight?"text-black":""}
     `}>
-      <h1 className="h-[10%] lg:h-15 font-black lg:pb-[5%] px-2 text-lg bg-center text-transparent bg-clip-text bg-cover " style={{backgroundImage:`url(textImage5.jpg)`}}>
+      <h1 className=" h-15 font-black pb-[5%] px-2 text-lg bg-center text-transparent bg-clip-text bg-cover " style={{backgroundImage:`url(textImage5.jpg)`}}>
         <Typewriter
           word="Manage your email, password and account security."
-          speedText={120} className={`text-xl lg:text-2xl `}
+          speedText={120} className={` text-2xl `}
         />
       </h1>
       <div
-        className={`flex h-full lg:w-[25%] flex-col   w-full lg:h-[70%]  lg:rounded-xl object-cover   lg:border border-slate-700   text-xl font-black 
+        className={`flex w-[25%] flex-col h-[70%] rounded-xl object-cover border border-slate-700 text-xl font-black
         `}
         style={{
           backgroundImage: `url(/setting4.jpg)`,
           backgroundSize: "cover",
         }}
       >
-        <div className="flex text-white items-center gap-3 py-2 lg:py-0 lg:w-full border-b  px-2 lg:h-[20%]  border-blue-800   text-2xl font-black ">
+        <div className="flex text-white items-center gap-3 py-0 w-full border-b px-2 h-[20%] border-blue-800 text-2xl font-black ">
           <Link to="/">
             <FaLongArrowAltLeft size={20} className="cursor-pointer  " />
           </Link>
           <h1>Settings</h1>
         </div>
-            <div className="flex w-full py-8 lg:w-[80%] lg:py-[10%]  px-2 gap-6 h-full flex-col">
-               <button className="border border-slate-800 p-2 mx-4 lg:w-full bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer  rounded-3xl " onClick={EmailAndPasswordHandler}> Change email or password</button>
-               <button className="border lg:w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer  rounded-3xl " onClick={LogoutFromAllDevicesHandler}>Logout from all devices</button>
+            <div className="flex w-[80%] py-[10%] px-2 gap-6 h-full flex-col">
+               <button className="border border-slate-800 p-2 mx-4 w-full bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl " onClick={EmailAndPasswordHandler}> Change email or password</button>
+               <button className="border w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl " onClick={LogoutFromAllDevicesHandler}>Logout from all devices</button>
               
               <Link to='/setting/deleteAccount'>
-               <button className="border w-[90%] lg:w-full border-slate-800 p-2 mx-4  bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer  rounded-3xl ">Delete your account</button>
+               <button className="border w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl ">Delete your account</button>
               </Link>
                 {/* <ThemeToggle /> */}
             </div>

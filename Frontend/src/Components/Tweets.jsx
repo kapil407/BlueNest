@@ -161,7 +161,7 @@ const Tweets = ({ tweet }) => {
             <img
               src={image?.url}
               alt="photo"
-              className=" lg:h-12 lg:w-12 h-14 w-14 rounded-full object-cover ring-2 ring-sky-500/20"
+              className=" h-12 w-12 rounded-full object-cover ring-2 ring-sky-500/20"
             />
           )}
         </Link>

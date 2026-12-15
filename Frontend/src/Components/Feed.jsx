@@ -1,29 +1,14 @@
-import React, { useState, useRef, useEffect } from "react";
 import CreatePost from "./CreatePost";
 import Tweets from "./Tweets";
 import { useDispatch, useSelector } from "react-redux";
 import { getIsActive } from "../redux/tweetSlice.js";
-import { IoReorderThreeSharp } from "react-icons/io5";
-import LeftSideBar from "./LeftSideBar.jsx";
-import RightSideBar from "./RightSideBar.jsx";
 import Typewriter from "./TypeWriter.jsx";
 
 const Feed = () => {
   const { tweet, isActive } = useSelector((store) => store?.tweet);
-  const { otherUsers } = useSelector((store) => store.user);
   const theme = useSelector((store) => store.theme.theme);
   const isLight = theme == "light";
   const dispatch = useDispatch();
-  const [isLeftOpen, setIsLeftOpen] = useState(false);
-  const [isRightOpen, setIsRightOpen] = useState(false);
-  const leftHambergerHandler = () => {
-    if (isRightOpen) setIsRightOpen(false);
-    setIsLeftOpen((prev) => !prev);
-  };
-  const rightHambergerHandler = () => {
-    if (isLeftOpen) setIsLeftOpen(false);
-    setIsRightOpen((prev) => !prev);
-  };
 
   return (
     <div className="mx-auto flex   w-full flex-col">
@@ -34,54 +19,16 @@ const Feed = () => {
             : " border-slate-200 bg-white"
         }`}
       >
-        <div className="flex justify-between">
-          <div className="flex gap-2">
-            <IoReorderThreeSharp
-              onClick={leftHambergerHandler}
-              size={30}
-              className=" mt-0.5 cursor-pointer lg:hidden"
+        <div className="flex flex-col">
+          <h1 className="text-2xl font-black">Home</h1>
+          <p
+            className={`text-sm ${isLight ? "text-slate-400" : "text-slate-500"}`}
+          >
+            <Typewriter
+              word="Fresh posts from your circle"
+              className="text-sm"
             />
-            <LeftSideBar
-              className={`
-    fixed top-0 left-0 z-50 lg:hidden
-    h-full w-[60%] lg:w-50 px-4 py-4 shadow-2xl
-    transition-transform duration-400 ease-in-out
-    ${isLight ? "bg-slate-950" : " bg-white"}
-    ${isLeftOpen ? "translate-x-0 border-r  " : "-translate-x-full"}
-  `}
-              onClose={() => setIsLeftOpen(false)}
-            />
-            <div className="flex flex-col">
-              <h1 className="text-2xl font-black">Home</h1>
-              <p
-                className={`text-sm ${isLight ? "text-slate-400" : "text-slate-500"}`}
-              >
-                <Typewriter
-                  word="Fresh posts from your circle"
-                  className="text-sm"
-                />
-              </p>
-            </div>
-          </div>
-          <div>
-            {/* {right hamberger } */}
-            <IoReorderThreeSharp
-              onClick={rightHambergerHandler}
-              size={30}
-              className=" mt-0.5 cursor-pointer lg:hidden"
-            />
-            <RightSideBar
-              otherUsers={otherUsers}
-              className={`
-    fixed top-0 right-0 z-50 lg:hidden
-    h-full  px-8 py-4 shadow-2xl
-    transition-transform duration-300 ease-in-out
-    ${isLight ? " bg-slate-950"  : "bg-white"}
-    ${isRightOpen ? "translate-x-0 border-l" : "translate-x-full"}
-  `}
-              onClose={() => setIsRightOpen(false)}
-            />
-          </div>
+          </p>
         </div>
       </div>
 

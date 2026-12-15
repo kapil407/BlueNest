@@ -83,7 +83,7 @@ const Signup = () => {
 
   return (
     <div
-      className={`h-screen w-full overflow-hidden px-3 py-3 sm:px-5 sm:py-4 lg:px-8 ${
+      className={`h-screen w-full overflow-hidden py-4 px-8 ${
         theme == "light"
           ? " bg-[radial-gradient(circle_at_top_left,#0f2d47_0,#020617_42%,#0f172a_100%)] text-white"
           : "bg-[radial-gradient(circle_at_top_left,#dbeafe_0,#f8fafc_35%,#eef2ff_100%)] text-slate-950"
@@ -91,14 +91,14 @@ const Signup = () => {
     >
       <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-center">
         <div
-          className={`grid max-h-full w-full overflow-hidden rounded-[1.5rem] border shadow-2xl lg:grid-cols-[0.95fr_1.05fr] ${
+          className={`grid max-h-full w-full overflow-hidden rounded-[1.5rem] border shadow-2xl grid-cols-[0.95fr_1.05fr] ${
             theme == "light"
               ? "border-slate-800/80 bg-slate-950/80 shadow-black/40 "
               : "border-white/80 bg-white/75 shadow-sky-900/10"
           }`}
         >
           <div
-            className={`relative hidden min-h-0 flex-col justify-evenly p-7 xl:p-8 lg:flex ${
+            className={`relative min-h-0 flex-col justify-evenly p-8 flex ${
               theme == "light"
                 ? "bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950 "
                 : "bg-sky-50/80"
@@ -113,7 +113,7 @@ const Signup = () => {
                 <Typewriter word="Your story starts here." />
               </h1>
               <p
-                className={`mt-4 max-w-sm text-sm leading-6 xl:text-base ${mutedText}`}
+                className={`mt-4 max-w-sm leading-6 text-base ${mutedText}`}
               >
                 Join, create your profile, and share your thoughts in a clean,
                 fast, and friendly space.
@@ -127,38 +127,20 @@ const Signup = () => {
                 }`}
               />
               <img
-                className="relative mx-auto aspect-square w-full max-w-[260px] rounded-full border-8 border-white/60 object-cover shadow-2xl xl:max-w-[320px]"
+                className="relative mx-auto aspect-square w-full rounded-full border-8 border-white/60 object-cover shadow-2xl max-w-[320px]"
                 src={`${theme == "dark" ? "logo_Dark.png" : "logo.png"}`}
                 alt="BlueNest logo"
               />
             </div>
           </div>
 
-          <div className="flex min-h-0 items-center justify-center px-5 py-5 sm:px-8 lg:px-12">
+          <div className="flex min-h-0 items-center justify-center py-5 px-12">
             <div className="w-full max-w-md">
-              <div className="mb-5 flex items-center gap-4 lg:hidden">
-                <img
-                  className="h-14 w-14 rounded-2xl border border-sky-400/40 object-cover"
-                  src={`${theme == "dark" ? "logo_Dark.png" : "logo.png"}`}
-                  alt="BlueNest logo"
-                />
-                <div>
-                  <p className="text-sm font-semibold text-sky-500">BlueNest</p>
-                  <h1 className="text-2xl lg:text-2xl font-black">
-                    <Typewriter
-                      word="Create account"
-                      speedText={300}
-                      speedDelete={120}
-                    />
-                  </h1>
-                </div>
-              </div>
-
-              <div className="mb-5 hidden lg:block">
+              <div className="mb-5 block">
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-500">
                   Get started
                 </p>
-                <h2 className="mt-2 text-3xl font-black xl:text-4xl">
+                <h2 className="mt-2 font-black text-4xl">
                   Create account
                 </h2>
                 <p className={`mt-2 text-sm leading-6 ${mutedText}`}>
@@ -167,7 +149,7 @@ const Signup = () => {
               </div>
 
               <form onSubmit={submittedHandler} className="space-y-3">
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-3 grid-cols-2">
                   <label className="block">
                     <span
                       className={`mb-2 block text-sm font-semibold ${mutedText}`}

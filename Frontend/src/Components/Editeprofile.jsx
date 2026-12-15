@@ -71,9 +71,9 @@ const EditeProfile = () => {
 
   return (
     
-    <div className="lg:w-screen fixed gap-8 justify-center gap-4 lg:h-screen backdrop-blur-sm  flex-col items-center z-50 inset-0 bg-transparent ">
+    <div className="w-screen fixed gap-8 justify-center gap-4 h-screen backdrop-blur-sm flex-col items-center z-50 inset-0 bg-transparent ">
          <Link to={`/profile/${user?._id}`} className="flex items-center ">
-          <FaLongArrowAltLeft className="lg:m-4 m-2 text-2xl cursor-pointer"/>
+          <FaLongArrowAltLeft className="m-4 text-2xl cursor-pointer"/>
           <p className="ml-2"> Back</p>
          </Link>
         <h1 className="text-center mb-8 z-50  font-bold text-2xl ">
@@ -82,7 +82,7 @@ const EditeProfile = () => {
         </h1>
        
       <div
-        className={`flex-1  text-black lg:h-[60%] border  justify-center  bg-center bg-cover lg:ml-[30%] lg:mt-[5%] mt-10 items-center fixed rounded-2xl lg:w-[40%] `}
+        className={`flex-1 text-black h-[60%] border justify-center bg-center bg-cover ml-[30%] mt-[5%] items-center fixed rounded-2xl w-[40%] `}
         style={{backgroundImage:`url(/edite3.jpg)`}}
       
       > 
@@ -138,7 +138,7 @@ const EditeProfile = () => {
               <button
                   onClick={EditeHandler}
                   disabled={(!firstName.trim() && !lastName?.trim() && !userName && !image && !bio) || loading}
-                  className={`flex min-w-24 items-center justify-center gap-2 rounded-full lg:px-5 lg:py-2.5 py-3 font-bold text-white transition disabled:opacity-60 ${
+                  className={`flex min-w-24 items-center justify-center gap-2 rounded-full px-5 py-2.5 font-bold text-white transition disabled:opacity-60 ${
                     (!firstName.trim() && !lastName?.trim() && !userName && !image && !bio) || loading
                       ? "cursor-not-allowed bg-slate-400"
                       : "cursor-pointer bg-[#1D9BF0] shadow-lg shadow-sky-500/20 hover:bg-sky-500"

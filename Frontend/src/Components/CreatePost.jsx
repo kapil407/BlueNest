@@ -121,7 +121,7 @@ const CreatePost = () => {
                 <img
                   src={profileImage}
                   alt="profilePhoto"
-                  className="lg:h-14 lg:w-14 h-15 w-15 rounded-full object-cover ring-2 ring-sky-500/20"
+                  className="h-14 w-14 rounded-full object-cover ring-2 ring-sky-500/20"
                 />
               )}
             </Link>
@@ -157,7 +157,7 @@ const CreatePost = () => {
                 </div>
               )}
 
-              <div className="mt-4 flex  items-center gap-3 lg:justify-between">
+              <div className="mt-4 flex items-center gap-3 justify-between">
                 <input
                   type="file"
                   accept="image/*,video/*"
@@ -170,7 +170,7 @@ const CreatePost = () => {
                     htmlFor="galleryUpload"
                     className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-sky-500 transition hover:bg-sky-500/10"
                   >
-                    <FaImage lg:size={22} className="w-52 h-22" />
+                    <FaImage size={22} />
                   </label>
 
                   <span
@@ -187,18 +187,18 @@ const CreatePost = () => {
                 {!showInput ? (
                   <button
                     onClick={() => setShowInput(true)}
-                    className="bg-purple-500 text-white text-sm font-bold py-1  px-1.5  lg:px-3 lg:py-2 rounded-full cursor-pointer"
+                    className="bg-purple-500 text-white text-sm font-bold px-3 py-2 rounded-full cursor-pointer"
                   >
                     Post By Gemini
                   </button>
                 ) : (
                   <>
                     <div className="fixed inset-0 z-50 flex  items-center justify-center bg-black/30 backdrop-blur-sm">
-                      <div className=" p-6 rounded-xl shadow-xl flex bg-cover bg-center flex-col  lg:w-[40%] lg:h-[30%]  items-center gap-2" style={{backgroundImage:`url(geminiImage.jpg)`}}>
+                      <div className=" p-6 rounded-xl shadow-xl flex bg-cover bg-center flex-col w-[40%] h-[30%] items-center gap-2" style={{backgroundImage:`url(geminiImage.jpg)`}}>
                         <input
                           type="text"
                           placeholder="Create Post"
-                          className="p-2 border border-white/20 backdrop-blur-xs lg:text-2xl rounded w-65 lg:w-full text-white outline-none lg:h-[40%]"
+                          className="p-2 border border-white/20 backdrop-blur-xs text-2xl rounded w-full text-white outline-none h-[40%]"
                           value={prompt}
                           onChange={(e) => setPrompt(e.target.value)}
                         />
@@ -206,7 +206,7 @@ const CreatePost = () => {
                           <button
                             onClick={handleAIGenerate}
                             disabled={!prompt.trim() || loading}
-                            className={` text-white flex   justify-center px-2 py-1 lg:w-[40%] lg:mt-4 lg:text-center rounded-full  ${!prompt.trim() || loading ? "opacity-50 cursor-not-allowed bg-gray-800 " : "cursor-pointer bg-blue-500"}`}
+                            className={` text-white flex justify-center px-2 py-1 w-[40%] mt-4 text-center rounded-full ${!prompt.trim() || loading ? "opacity-50 cursor-not-allowed bg-gray-800 " : "cursor-pointer bg-blue-500"}`}
                           >
                             {loading ? (
                               <>
@@ -224,7 +224,7 @@ const CreatePost = () => {
 
                           <button
                             onClick={() => setShowInput(false)}
-                            className="text-white-500 px-2 py-1 w-20 cursor-pointer lg:w-[40%] border rounded-2xl lg:p-1 bg-red-400"
+                            className="text-white-500 cursor-pointer w-[40%] border rounded-2xl p-1 bg-red-400"
                           >
                             Cancel
                           </button>
@@ -237,7 +237,7 @@ const CreatePost = () => {
                 <button
                   onClick={submitHandler}
                   disabled={(!media && !description?.trim()) || loading}
-                  className={`flex min-w-24 items-center justify-center gap-2 rounded-full lg:px-5 lg:py-2.5 py-3 font-bold text-white transition disabled:opacity-60 ${
+                  className={`flex min-w-24 items-center justify-center gap-2 rounded-full px-5 py-2.5 font-bold text-white transition disabled:opacity-60 ${
                     (!media && !description?.trim()) || loading
                       ? "cursor-not-allowed bg-slate-400"
                       : "cursor-pointer bg-[#1D9BF0] shadow-lg shadow-sky-500/20 hover:bg-sky-500"

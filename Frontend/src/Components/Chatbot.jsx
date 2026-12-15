@@ -90,29 +90,29 @@ const ChatBotComponent = () => {
   return (
     <>
       <div
-        className={`lg:w-[70%] flex  flex-col justify-between h-full fixed backdrop-blur  z-50 ${islight ? "text-white" : "text-black"}`}
+        className={`w-[70%] flex flex-col justify-between h-full fixed backdrop-blur z-50 ${islight ? "text-white" : "text-black"}`}
       >
-        <div className="flex border-b lg:w-full px-4 border-slate-700 bg-slate-850 lg:h-[6%] items-center">
+        <div className="flex border-b w-full px-4 border-slate-700 bg-slate-850 h-[6%] items-center">
           <Link to="/">
-            <FaLongArrowAltLeft className="lg:mx-4 lg:text-xl lg:my-2 cursor-pointer" />
+            <FaLongArrowAltLeft className="mx-4 text-xl my-2 cursor-pointer" />
           </Link>
           <h1 className="mx-4 my-1">ChatBot</h1>
         </div>
-        <div className="lg:w-full  border-r border-slate-700 lg:py-2 lg:px-4 lg:h-[85%] overflow-auto flex items-center custom-scrollbar justify-center" ref={chatRef}>
-          <div className="wrap lg:w-full  lg:ml-4  font-black break-words whitespace-normal">
+        <div className="w-full border-r border-slate-700 py-2 px-4 h-[85%] overflow-auto flex items-center custom-scrollbar justify-center" ref={chatRef}>
+          <div className="wrap w-full ml-4 font-black break-words whitespace-normal">
             {conversation?.map((message, index) => {
               console.log("text in side map", message.content);
               return (
-                <div key={index} className="flex justify-between  lg:w-full">
+                <div key={index} className="flex justify-between w-full">
                   {message.role == "user" ? (
                     <>
-                      <div className="text-slate-800 lg:text-xl px-3 mx-2 lg:max-w-[50%] lg:mb-4 mt-2 mb-2  lg:mt-4 bg-blue-400 rounded-xl lg:px-4 lg:py-2">
+                      <div className="text-slate-800 text-xl mx-2 max-w-[50%] mb-4 mt-4 bg-blue-400 rounded-xl px-4 py-2">
                         <p>{message.content}</p>
                       </div>
                     </>
                   ) : (
                     <>
-                      <div className="lg:w-[50%] lg:mt-4 lg:mb-2 px-2 lg:text-lg">
+                      <div className="w-[50%] mt-4 mb-2 px-2 text-lg">
                         <p>{message.content}</p>
                       </div>
                     </>
@@ -126,19 +126,19 @@ const ChatBotComponent = () => {
         {name && (
           <>
             <IoClose
-              className="lg:ml-[20%] cursor-pointer"
+              className="ml-[20%] cursor-pointer"
               size={20}
               onClick={cancelMediaHandler}
             />
-            <span className="border inline lg:w-[20%] lg:px-2 lg:py-1 lg:ml-2 rounded-xl border-slate-700 ">
+            <span className="border inline w-[20%] px-2 py-1 ml-2 rounded-xl border-slate-700 ">
               {name}
             </span>
           </>
         )}
         <div
-          className={`flex  lg:px-8 lg:py-6 pl-2 pr-2 mb-1 justify-between border border-slate-700 rounded-4xl lg:w-full  lg:mt-2 lg:mb-2 bg-slate-850 lg:h-[10%] ${name && "lg:h-8 "}`}
+          className={`flex px-8 py-6 justify-between border border-slate-700 rounded-4xl w-full mt-2 mb-2 bg-slate-850 ${name ? "h-8" : "h-[10%]"}`}
         >
-          <div className={`flex gap-4 items-center lg:w-[80%]  `}>
+          <div className={`flex gap-4 items-center w-[80%] `}>
             <input
               type="file"
               id="galleryUpload"
@@ -155,12 +155,12 @@ const ChatBotComponent = () => {
               value={prompt}
               onChange={(e) => setPrompt(e?.target?.value)}
               placeholder="Ask anything"
-              className={`text-xl lg:w-full w-[70%] outline-none font-black  ${islight ? "text-white placeholder-white" : " text-black placeholder-black"}`}
+              className={`text-xl w-full outline-none font-black ${islight ? "text-white placeholder-white" : " text-black placeholder-black"}`}
             />
           </div>
-          <div className="lg:mr-[2%]   lg:h-10 h-12 flex items-center  justify-center">
+          <div className="mr-[2%] h-10 flex items-center justify-center">
             <IoArrowUp
-              className=" font-black text-white rounded-full  lg:w-12 lg:h-12 w-8 h-8 lg:h-10  lg:px-1  cursor-pointer bg-blue-500"
+              className=" font-black text-white rounded-full w-12 h-12 px-1 cursor-pointer bg-blue-500"
               onClick={handleAIGenerate}
             />
           </div>

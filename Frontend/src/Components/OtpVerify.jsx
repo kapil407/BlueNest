@@ -78,7 +78,7 @@ function OtpVerify() {
 
   return (
     <div
-      className={`min-h-screen w-full overflow-hidden px-4 py-5 sm:px-6 ${
+      className={`min-h-screen w-full overflow-hidden py-5 px-6 ${
         theme == "light"
           ? "bg-[radial-gradient(circle_at_top_left,#0f2d47_0,#020617_44%,#0f172a_100%)] text-slate-100 "
           : "bg-[radial-gradient(circle_at_top_left,#dbeafe_0,#f8fafc_38%,#eef2ff_100%)] text-slate-950"
@@ -89,8 +89,8 @@ function OtpVerify() {
           <ThemeToggle />
         </div>
 
-        <div className="grid flex-1 items-center gap-8 py-6 lg:grid-cols-[0.95fr_1.05fr]">
-          <div className="hidden lg:block">
+        <div className="grid flex-1 items-center gap-8 py-6 grid-cols-[0.95fr_1.05fr]">
+          <div className="block">
             <div className="max-w-md">
               <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-500 text-white shadow-lg shadow-sky-500/30">
                 <FiShield size={28} />
@@ -113,7 +113,7 @@ function OtpVerify() {
           </div>
 
           <div
-            className={`mx-auto w-full max-w-md rounded-[1.5rem] border p-5 shadow-2xl sm:p-7 ${
+            className={`mx-auto w-full max-w-md rounded-[1.5rem] border shadow-2xl p-7 ${
               theme == "light"
                 ? "border-slate-800/80 bg-slate-950/85 shadow-black/45 "
                 : "border-white/80 bg-white/80 shadow-sky-900/10"
@@ -176,7 +176,7 @@ function OtpVerify() {
                 : "OTP expired. Please resend."}
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 grid-cols-2">
               <button
                 type="button"
                 onClick={EmailverifyHandler}
