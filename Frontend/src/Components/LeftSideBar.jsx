@@ -74,8 +74,8 @@ const LeftSideBar = () => {
 
   return (
     <div
-      className={`flex h-full w-[70%] px-2 py-2 rounded-2xl bg-white/5 backdrop-blur-sm flex-col justify-between
-    ${isLight ? " bg-white/5 backdrop-blur-sm  text-white border border-slate-700" : "bg-white text-slate-950 border border-slate-200"}`}
+      className={`flex h-full w-[70%] px-2 py-2 rounded-2xl bg-white/5 flex-col justify-between
+    ${isLight ? " bg-white/5 text-white border border-slate-700" : "bg-white text-slate-950 border border-slate-200"}`}
     >
       <div>
         <Link
