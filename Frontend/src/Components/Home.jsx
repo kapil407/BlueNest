@@ -21,7 +21,7 @@ const Home = () => {
   const theme = useSelector((store) => store.theme.theme);
 
   useOtherUsers();
-useGetTweets();
+  useGetTweets();
   useEffect(() => {
     if (!user) {
       navigate("/login");
@@ -41,49 +41,55 @@ useGetTweets();
   }
 
   return (
-  <>
-  <TokenRotation/>
-    <div
-      className={`h-screen w-full overflow-hidden ${
-        theme == "light"
-          ? "bg-slate-950 text-slate-100 "
-          : "bg-slate-100 text-slate-950"
-      }`}
-    >
-      <CursorSportLightEffect />
+    <>
+      <TokenRotation />
+      <div
+        className={`h-screen w-full overflow-hidden ${
+          theme == "light"
+            ? "bg-slate-950 text-slate-100 "
+            : "bg-slate-100 text-slate-950"
+        }`}
+        style={{
+          backgroundImage: "url(/BackgroundImageForWholeApp.jpg)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <CursorSportLightEffect />
 
-      <div className="mx-auto grid h-full w-full max-w-[1660px] grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[minmax(260px,1fr)_760px_minmax(260px,1fr)]">
-        <aside
-          className={`hidden h-screen border-r px-3 py-4 lg:block ${
-            theme == "light"
-              ? "border-slate-800 bg-slate-950/90 "
-              : "border-slate-200 bg-white/80"
-          }`}
-        >
-          {loading ? <LeftSideRemmi /> : <LeftSideBar />}
-        </aside>
+        <div className="mx-auto grid h-full w-full max-w-[1660px] grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[minmax(260px,1fr)_760px_minmax(260px,1fr)]">
+          <aside
+            className={`hidden h-screen border-r px-3 py-4 lg:block ${
+              theme == "light"
+                ? "border-slate-800 bg-slate-950/90 "
+                : "border-slate-200 bg-white/80"
+            }`}
+          >
+            {loading ? <LeftSideRemmi /> : <LeftSideBar />}
+          </aside>
 
-        <main className="h-screen min-w-0  overflow-y-auto custom-scrollbar">
-          <Outlet  />
-        </main>
+          <main className="h-screen min-w-0  overflow-y-auto custom-scrollbar">
+            <Outlet />
+          </main>
 
-        <aside
-          className={`hidden h-screen border-l py-4 pl-8 pr-4 xl:block ${
-            theme == "light"
-              ? "border-slate-800 bg-slate-950/70"
-              : " border-slate-200 bg-white/60"
-          }`}
-        >
-          {loading ? (
-            <RightSideRemmi />
-          ) : (
-            <RightSideBar otherUsers={otherUsers} />
-          )}
-        </aside>
+          <aside
+            className={`hidden h-screen border-l py-4 pl-8 pr-4 xl:block ${
+              theme == "light"
+                ? "border-slate-800 bg-slate-950/70"
+                : " border-slate-200 bg-white/60"
+            }`}
+          >
+            {loading ? (
+              <RightSideRemmi />
+            ) : (
+              <RightSideBar otherUsers={otherUsers} />
+            )}
+          </aside>
+        </div>
+        {/* <ThemeToggle /> */}
       </div>
-      {/* <ThemeToggle /> */}
-    </div>
-  </>
+    </>
   );
 };
 
