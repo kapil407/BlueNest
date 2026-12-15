@@ -15,7 +15,6 @@ import {
 } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";
 import Typewriter from "./TypeWriter.jsx";
-import CursorSportLightEffect from "./CursorSpotlightEffect.jsx";
 
 const Signup = () => {
   const theme = useSelector((store) => store.theme.theme);
@@ -90,7 +89,6 @@ const Signup = () => {
           : "bg-[radial-gradient(circle_at_top_left,#dbeafe_0,#f8fafc_35%,#eef2ff_100%)] text-slate-950"
       }`}
     >
-      <CursorSportLightEffect />
       <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-center">
         <div
           className={`grid max-h-full w-full overflow-hidden rounded-[1.5rem] border shadow-2xl lg:grid-cols-[0.95fr_1.05fr] ${
