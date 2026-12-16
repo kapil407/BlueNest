@@ -170,20 +170,20 @@ const LeftSideBar = () => {
               <div className="w-52 bg-white/5 shadow-xl border border-slate-800 rounded-xl p-2 gap-3">
                 <Link
                   to={`/settings/${userId}`}
-                  className="block py-3 px-2 backdrop-blur-sm border border-slate-800 rounded-3xl hover:bg-blue-400"
+                  className="block py-2 px-2 backdrop-blur-sm border border-slate-800 rounded-3xl hover:bg-blue-400"
                 >
                    Update email password
                 </Link>
 
                 <button
-                  className="border w-full border-slate-800 py-3  bg-transparent hover:bg-blue-400 backdrop-blur-sm cursor-pointer rounded-3xl "
+                  className="border w-full border-slate-800 py-2  bg-transparent hover:bg-blue-400 backdrop-blur-sm cursor-pointer rounded-3xl "
                   onClick={LogoutFromAllDevicesHandler}
                 >
                   Logout from all devices
                 </button>
 
                 <Link to="/setting/deleteAccount">
-                  <button className="border w-full border-slate-800 px-2 py-3  bg-transparent hover:bg-blue-400 backdrop-blur-sm  cursor-pointer rounded-3xl ">
+                  <button className="border w-full border-slate-800 px-2 py-2  bg-transparent hover:bg-blue-400 backdrop-blur-sm  cursor-pointer rounded-3xl ">
                     Delete your account
                   </button>
                 </Link>
