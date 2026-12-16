@@ -51,15 +51,13 @@ const ChangeEmailAndPasswordComponent = () => {
   // console.log("theme",settingImage.webp);
   return (
     <div
-      className={`fixed h-full z-50 inset-0  backdrop-blur-sm w-full flex flex-col text-white  items-center justify-center
+      className={`fixed h-full bg-slate-950/90  w-full flex flex-col text-white  items-center justify-center
         ${islight ? " text-white " : " text-lg "}
         `}
     >
       <h1
         className="text-xl mb-[3%] font-bold bg-cover bg-center bg-clip-text text-transparent"
-        style={{
-          backgroundImage: `url(/textImage3.avif)`,
-        }}
+        
       >
         <Typewriter
           word="Manage your email, password"
@@ -71,11 +69,7 @@ const ChangeEmailAndPasswordComponent = () => {
       <div
         className={`flex flex-col w-[50%] h-[70%] rounded-xl object-cover border border-slate-700 text-xl font-black
               `}
-        style={{
-          backgroundImage: `url(/Image.jpg)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+       
       >
         <div className="flex items-center gap-3 py-2 w-full border-b px-2 h-[20%] border-slate-700 text-2xl font-black ">
           <Link to={`/`}>
