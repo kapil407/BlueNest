@@ -69,12 +69,11 @@ const Feed = () => {
         </button>
       </div>
 
-      <CreatePost />
-
       <section
         aria-label="Posts"
         className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-b-2xl"
       >
+        <CreatePost />
         {tweet?.map((tweet) => (
           <Tweets key={tweet?._id} tweet={tweet} />
         ))}
