@@ -55,21 +55,12 @@ const ChangeEmailAndPasswordComponent = () => {
         ${islight ? " text-white " : " text-lg "}
         `}
     >
-      <h1
-        className="text-xl mb-[3%] font-bold bg-cover bg-center bg-clip-text text-transparent"
-        
-      >
-        <Typewriter
-          word="Manage your email, password"
-          speedText={200}
-          speedDelete={100}
-          className=" text-5xl"
-        />
+      <h1 className="text-xl mb-[3%] font-bold bg-cover bg-center bg-clip-text text-transparent">
+        Manage your email, password
       </h1>
       <div
         className={`flex flex-col w-[50%] h-[70%] rounded-xl object-cover border border-slate-700 text-xl font-black
               `}
-       
       >
         <div className="flex items-center gap-3 py-2 w-full border-b px-2 h-[20%] border-slate-700 text-2xl font-black ">
           <Link to={`/`}>
