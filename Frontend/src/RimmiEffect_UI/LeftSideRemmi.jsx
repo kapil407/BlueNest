@@ -6,7 +6,7 @@ const LeftSideRemmi = () => {
   const {theme}=useSelector(store=>store.theme);
   return <>
          <div
-          className={`w-[18%] h-screen flex flex-col mt-1 gap-3 ${theme == "light" ? "bg-black" : "bg-white"}`}
+          className={`w-[18%] h-screen flex flex-col mt-1 gap-3 ${theme == "light" ? "bg-slate-950/30" : "bg-white"}`}
         >
           {/* leftside bar */}
           <div className={`w-15 p-6 rounded-full animate-pulse mb-4 ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
