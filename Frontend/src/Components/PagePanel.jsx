@@ -10,7 +10,7 @@ export default function PagePanel({ children, fixedHeight = false }) {
       } ${isDarkPanel ? "bg-slate-950/90" : "bg-transparent"}`}
     >
       <div
-        className={`flex-1 rounded-2xl border ${
+        className={`flex-1  border ${
           fixedHeight ? "flex min-h-0 flex-col" : ""
         } ${
           isDarkPanel
