@@ -160,14 +160,14 @@ const LeftSideBar = () => {
             <div className="flex items-center gap-4 px-34rounded-lg cursor-pointer hover:bg-gray-700">
               <IoSettingsOutline size={22} />
 
-              <span className="text-lg">Settings</span>
+              <span className="text-lg font-bold">Settings</span>
 
               <MdKeyboardArrowRight className="ml-auto" />
             </div>
 
             {/* Hover Popup */}
             <div className="absolute left-full bottom-0 pl-2 z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200">
-              <div className="w-52 bg-white/5 shadow-xl border border-slate-800 rounded-xl p-2">
+              <div className="w-52 bg-white/5 shadow-xl border border-slate-800 rounded-xl p-2 gap-2">
                 <Link
                   to={`/settings/${userId}`}
                   className="block py-3 px-2 backdrop-blur-sm border border-slate-800 rounded-3xl hover:bg-blue-400"
