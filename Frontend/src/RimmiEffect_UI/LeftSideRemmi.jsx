@@ -6,7 +6,7 @@ const LeftSideRemmi = () => {
   const {theme}=useSelector(store=>store.theme);
   return <>
          <div
-          className={`w-[18%] border border-slate-600 h-screen flex flex-col mt-1 gap-3 ${theme == "light" ? "bg-slate-950/30" : "bg-white"}`}
+          className={`w-[50%] border border-slate-600 gap-3 h-screen flex flex-col mt-1 gap-3 ${theme == "light" ? "bg-slate-950/30" : "bg-white"}`}
         >
           {/* leftside bar */}
           <div className={`w-15 p-6 rounded-full animate-pulse mb-4 ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
@@ -16,6 +16,15 @@ const LeftSideRemmi = () => {
             {/* Home */}
           </div>
           <div className={`w-45 p-6 rounded-full animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
+            {/* Home */}
+          </div>
+          <div className={`w-45 p-6 rounded-full animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
+            {/* Home */}
+          </div>
+            <div className={`w-45 p-6 rounded-full animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
+            {/* Home */}
+          </div>
+           <div className={`w-45 p-6 rounded-full animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
             {/* Home */}
           </div>
           <div className={`w-45 p-6 rounded-full animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
