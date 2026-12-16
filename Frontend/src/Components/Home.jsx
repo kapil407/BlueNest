@@ -1,15 +1,13 @@
-import React, { useEffect, useState, lazy } from "react";
+import { Suspense, useEffect, useState, lazy } from "react";
 const LeftSideBar = lazy(() => import("./LeftSideBar.jsx"));
 const RightSideBar = lazy(() => import("./RightSideBar.jsx"));
-const LeftSideRemmi = lazy(() => import("../RimmiEffect_UI/LeftSideRemmi.jsx"));
-const RightSideRemmi = lazy(
-  () => import("../RimmiEffect_UI/RightSideRemmi.jsx"),
-);
+import LeftSideRemmi from "../RimmiEffect_UI/LeftSideRemmi.jsx";
+import RightSideRemmi from "../RimmiEffect_UI/RightSideRemmi.jsx";
+import FeedRemmi from "../RimmiEffect_UI/Temp.jsx";
 import { Outlet, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import useOtherUsers from "../hooks/useOtherUsers.js";
 import useGetTweets from "../hooks/useGetTweets.js";
-import ThemeToggle from "./Theme.jsx";
 import TokenRotation from "./TokenRotation.js";
 
 const Home = () => {
@@ -63,11 +61,15 @@ const Home = () => {
                 : "border-slate-200 bg-white/80"
             }`}
           >
-            {loading ? <LeftSideRemmi /> : <LeftSideBar />}
+            <Suspense fallback={<LeftSideRemmi />}>
+              {loading ? <LeftSideRemmi /> : <LeftSideBar />}
+            </Suspense>
           </aside>
 
           <main className="h-screen min-w-0  overflow-y-auto custom-scrollbar">
-            <Outlet />
+            <Suspense fallback={<FeedRemmi />}>
+              <Outlet />
+            </Suspense>
           </main>
 
           <aside
@@ -77,11 +79,9 @@ const Home = () => {
                 : " border-slate-200 bg-white/60"
             }`}
           >
-            {loading ? (
-              <RightSideRemmi />
-            ) : (
-              <RightSideBar otherUsers={otherUsers} />
-            )}
+            <Suspense fallback={<RightSideRemmi />}>
+              {loading ? <RightSideRemmi /> : <RightSideBar otherUsers={otherUsers} />}
+            </Suspense>
           </aside>
         </div>
         {/* <ThemeToggle /> */}

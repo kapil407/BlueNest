@@ -40,3 +40,23 @@ body {
   background: #0f172a;
   color: white;
 } */
+
+@layer components {
+  .feed-shimmer {
+    border-radius: 0.5rem;
+    background-color: currentColor;
+    background-image: linear-gradient(105deg, transparent 40%, currentColor 50%, transparent 60%);
+    background-size: 250% 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .feed-shimmer {
+      animation: feed-shimmer 1.6s linear infinite;
+    }
+  }
+
+  @keyframes feed-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+  }
+}

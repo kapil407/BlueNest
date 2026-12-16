@@ -1,9 +1,8 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Spinner from "./Spinner.jsx";
-import FeedRemmi from "../RimmiEffect_UI/Temp.jsx";
+import Home from "./Home.jsx";
 
-const Home = lazy(() => import("./Home.jsx"));
 const Feed = lazy(() => import("./Feed.jsx"));
 const Profile = lazy(() => import("./Profile.jsx"));
 const Signup = lazy(() => import("./Signup.jsx"));
@@ -28,22 +27,8 @@ const Body = () => {
   return (
     <Suspense fallback={<Spinner />}>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Suspense fallback={<FeedRemmi />}>
-              <Home />
-            </Suspense>
-          }
-        >
-          <Route
-            index
-            element={
-              <Suspense fallback={<FeedRemmi />}>
-                <Feed />
-              </Suspense>
-            }
-          />
+        <Route path="/" element={<Home />}>
+          <Route index element={<Feed />} />
 
           <Route path="profile/:id" element={<Profile />} />
           <Route path="/profile/EditeProfile" element={<EditeProfile />} />
