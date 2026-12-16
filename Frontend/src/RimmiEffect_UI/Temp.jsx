@@ -5,7 +5,7 @@ const FeedRemmi = () => {
   return (
     <>
       <div
-        className={`flex justify-center  h-screen w-full ${theme == "light" ? "bg-slate-900/30" : "bg-white"}`}
+        className={`flex justify-center  h-screen w-full ${theme == "light" ? "bg-slate-900/30" : "bg-slate-900/30"}`}
       >
         {/* Feed Container */}
         <div className="flex flex-col w-[55%] h-screen  ">
