@@ -157,7 +157,7 @@ const LeftSideBar = () => {
          
           <div className="relative group">
             {/* Settings Button */}
-            <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-gray-700">
+            <div className="flex items-center gap-4 px-34rounded-lg cursor-pointer hover:bg-gray-700">
               <IoSettingsOutline size={22} />
 
               <span className="text-lg">Settings</span>
