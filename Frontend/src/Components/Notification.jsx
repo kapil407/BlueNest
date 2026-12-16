@@ -1,41 +1,35 @@
 import { FaLongArrowAltLeft } from "react-icons/fa";
+import { MdNotificationsNone } from "react-icons/md";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
-import Typewriter from "./TypeWriter";
+import PagePanel from "./PagePanel.jsx";
 
 const NotificationComponent = () => {
-  const theme = useSelector((store) => store.theme.theme);
-  const islight = theme == "light";
   return (
-    <div className="flex flex-col   fixed inset-0 z-50 flex  items-center justify-center bg-black/30 backdrop-blur-sm">
-      <h1
-        className="text-2xl py-2 bg-cover bg-center bg-clip-text text-transparent"
-        style={{
-          backgroundImage: `url(/notifi.jpg)`,
-        }}
-      >
-        <Typewriter word="Your latest updates are here." />
-      </h1>
-      <div
-        className={`flex flex-col w-[50%] h-[70%] text-white border-b border-slate-700 text-xl font-black
-                   `}
-        style={{
-          backgroundImage: `url(/notifi.jpg)`,
-          backgroundSize: "cover",
-        }}
-      >
-        <div className="flex items-center gap-4 w-full py-2 h-[20%] px-2 border-b border-white/50 text-xl font-black ">
-          <Link to="/">
-            <FaLongArrowAltLeft size={20} className="cursor-pointer" />
+    <PagePanel>
+      <div className="flex min-h-[calc(100vh-2rem-2px)] flex-col border-inherit">
+        <header className="flex items-center gap-3 border-b border-inherit p-4">
+          <Link
+            to="/"
+            aria-label="Back to home"
+            className="rounded-full p-2 hover:bg-sky-500/10"
+          >
+            <FaLongArrowAltLeft size={20} />
           </Link>
-          <h1>Notifications</h1>
-        </div>
+          <h1 className="text-xl font-bold">Notifications</h1>
+        </header>
 
-        <div className="flex h-full  w-full items-center justify-center rounded-xl  text-sm font-black ">
-          <h1 className="text-2xl font-bold">Notification Component</h1>
+        <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center">
+          <div className="mb-4 rounded-full bg-sky-500/10 p-4 text-sky-500">
+            <MdNotificationsNone size={36} aria-hidden="true" />
+          </div>
+          <h2 className="text-2xl font-bold">No notifications yet</h2>
+          <p className="mt-2 text-sm opacity-75">
+            Your latest updates will appear here.
+          </p>
         </div>
       </div>
-    </div>
+    </PagePanel>
   );
 };
+
 export default NotificationComponent;
