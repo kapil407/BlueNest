@@ -1,6 +1,4 @@
-import { FaLongArrowAltLeft } from "react-icons/fa";
-import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import PagePanel from "./PagePanel.jsx";
 import { useState } from "react";
 import { FiEye } from "react-icons/fi";
 import { FiEyeOff } from "react-icons/fi";
@@ -8,13 +6,8 @@ import axios from "axios";
 import { USER_API_END_POINT } from "../Utils/constant.js";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import Typewriter from "./TypeWriter.jsx";
-import store from "../redux/store.js";
 
 const ChangeEmailAndPasswordComponent = () => {
-  const theme = useSelector((store) => store.theme.theme);
-
-  const islight = theme == "light";
   const navigate = useNavigate();
   const [newEmail, setEmail] = useState("");
   const [newPassword, setPassword] = useState("");
@@ -48,53 +41,47 @@ const ChangeEmailAndPasswordComponent = () => {
     }
   };
 
-  // console.log("theme",settingImage.webp);
   return (
-    <div className="flex h-full w-full bg-slate-950/90 items-center justify-center">
-      <div
-      className={`fixed h-full bg-slate-950/90  w-[70%] flex flex-col text-white  items-center justify-center
-        ${islight ? " text-white " : " text-lg "}
-        `}
-    >
-      <h1 className="text-xl mb-[3%] font-bold bg-cover bg-center ">
-        Manage your email, password
-      </h1>
-      <div
-        className={`flex flex-col w-[50%] h-[70%] rounded-xl object-cover border border-slate-700 text-xl font-black
-              `}
-      >
-       
-        <div className="m-4 flex flex-col gap-4 items-center  justify-center h-[50%]">
-          {/* <h1>Setting Component</h1> */}
+    <PagePanel>
+      <div className="grid min-h-[calc(100vh-2rem-2px)] place-items-center px-6 py-8">
+        <div className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-slate-400/40 p-8">
+          <h1 className="text-center text-xl font-bold">
+            Manage your email and password
+          </h1>
           <input
             type="email"
             placeholder="Enter your new email"
-            className="p-2 border border-white/50 text-2xl bg-transparent backdrop-blur-xs rounded-xl w-[50%] text-white outline-none "
+            value={newEmail}
+            onChange={(event) => setEmail(event.target.value)}
+            className="w-full rounded-xl border border-slate-400/50 bg-transparent px-4 py-3 outline-none focus:border-sky-500"
           />
 
-          <div className="flex items-center rounded-xl gap-2 border border-white/50 w-[50%] px-1 justify-between">
+          <div className="flex w-full items-center gap-2 rounded-xl border border-slate-400/50 px-4 focus-within:border-sky-500">
             <input
-              type={`${seen}`}
+              type={seen}
               placeholder="Enter your new password"
-              className="p-2 text-2xl bg-transparent backdrop-blur-xs text-white outline-none "
+              value={newPassword}
+              onChange={(event) => setPassword(event.target.value)}
+              className="min-w-0 flex-1 bg-transparent py-3 outline-none"
             />
-            <span
+            <button
+              type="button"
+              aria-label={seen === "password" ? "Show password" : "Hide password"}
               onClick={seenHandler}
-              className="cursor-pointer text-white font-bold text-2xl text-black  text-right "
+              className="shrink-0 cursor-pointer text-xl hover:text-sky-500"
             >
               {seen === "password" ? <FiEyeOff /> : <FiEye />}
-            </span>
+            </button>
           </div>
           <button
-            className="p-2 bg-blue-500 text-white rounded-3xl hover:bg-blue-800 w-[50%] cursor-pointer"
+            className="w-full cursor-pointer rounded-full bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700"
             onClick={changeEmailHandler}
           >
             Update Settings
           </button>
         </div>
       </div>
-    </div>
-    </div>
+    </PagePanel>
   );
 };
 export default ChangeEmailAndPasswordComponent;
