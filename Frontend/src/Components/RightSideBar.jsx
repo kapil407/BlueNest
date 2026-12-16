@@ -39,7 +39,7 @@ function RightSideBar({ otherUsers }) {
     <div className="ml-auto flex h-full w-full border-slate-700 flex-col gap-4">
       <form
         onSubmit={searchHandler}
-        className={`sticky top-4 z-10 flex items-center gap-3 rounded-2xl border px-4 py-3 ${
+        className={`sticky  z-10 flex items-center gap-3 rounded-2xl border px-4 py-3 ${
           isLight
             ? "border-slate-800 bg-slate-900 text-slate-100 "
             : "light-panel"
