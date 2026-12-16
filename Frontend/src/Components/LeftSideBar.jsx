@@ -160,7 +160,7 @@ const LeftSideBar = () => {
             <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-gray-700">
               <IoSettingsOutline size={22} />
 
-              <span>Settings</span>
+              <span className="text-lg">Settings</span>
 
               <MdKeyboardArrowRight className="ml-auto" />
             </div>
@@ -172,7 +172,7 @@ const LeftSideBar = () => {
                   to={`/settings/${userId}`}
                   className="block py-3 px-5 backdrop-blur-sm border border-slate-800 rounded-3xl hover:bg-blue-400"
                 >
-                   Change email or password
+                   Update email password
                 </Link>
 
                 <button
