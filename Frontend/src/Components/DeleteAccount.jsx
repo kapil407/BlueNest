@@ -1,17 +1,16 @@
 import axios from "axios";
 import { USER_API_END_POINT } from "../Utils/constant";
 import { FaLongArrowAltLeft } from "react-icons/fa";
-import { useSelector, useDispatch } from "react-redux";
-import store from "../redux/store";
-import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import PagePanel from "./PagePanel";
+import { Link, useNavigate } from "react-router-dom";
 import { getUser } from "../redux/userSlice";
-import {toast} from 'react-hot-toast'
+import { toast } from "react-hot-toast";
 import { getMyTweets } from "../redux/tweetSlice";
 
 const DeleteAccountComponent = () => {
   const dispatch = useDispatch();
-  const theme = useSelector((store) => store.theme.theme);
-  const isLight = theme == "light";
+  const navigate = useNavigate();
 
   const deleteHandler = async () => {
     try {
@@ -30,36 +29,34 @@ const DeleteAccountComponent = () => {
     }
   };
   return (
-    <>
-      <div className=" fixed w-[72%] h-full insite-0 z-50 backdrop-blur-sm ">
-        <Link to="/" className="flex items-center">
-          <FaLongArrowAltLeft className="ml-4 mt-4 cursor-pointer" size={25} />
-          <p>Back</p>
+    <PagePanel>
+      <div className="relative grid min-h-[calc(100vh-2rem-2px)] place-items-center px-6 py-20">
+        <Link
+          to="/"
+          className="absolute top-5 left-5 flex items-center gap-2 font-semibold hover:text-sky-500"
+        >
+          <FaLongArrowAltLeft aria-hidden="true" size={20} />
+          Back
         </Link>
 
-        <div className="flex flex-col items-center justify-center h-full">
-          <img src="/danger.png" alt="danger" className="w-30 h-30" />
-          <h1
-            className={`mb-10 text-xl font-black px-4 py-2 rounded-xl mx-4
-                ${isLight ? "text-white" : "text-black"}
-                `}
-          >
-            Are you sure you want to permanently delete your account? <br /> All
-            your data will be permanently deleted, and this action cannot be
-            undone.{" "}
+        <div className="flex max-w-md flex-col items-center text-center">
+          <img src="/danger.png" alt="" className="mb-5 size-24 object-contain" />
+          <h1 className="text-2xl font-bold tracking-tight">
+            Permanently delete your account?
           </h1>
-
-          <div className="h-[30%] mt-4">
-            <button
-              onClick={deleteHandler}
-              className="border border-slate-400 py-2 hover:bg-red-600 px-6 cursor-pointer bg-red-500 rounded-xl"
-            >
-              Delete Account
-            </button>
-          </div>
+          <p className="mt-3 max-w-sm leading-6 opacity-80">
+            All your data will be permanently deleted. You cannot undo this action.
+          </p>
+          <button
+            type="button"
+            onClick={deleteHandler}
+            className="mt-7 cursor-pointer rounded-xl bg-red-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-red-700"
+          >
+            Delete Account
+          </button>
         </div>
       </div>
-    </>
+    </PagePanel>
   );
 };
 export default DeleteAccountComponent;
