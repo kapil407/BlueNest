@@ -10,17 +10,19 @@ import { toast } from "react-hot-toast";
 import { getMyProfile, getOtherUsers, getUser } from "../redux/userSlice.js";
 import { getMyTweets } from "../redux/tweetSlice.js";
 import { IoMdSettings } from "react-icons/io";
-import { MdNotificationsActive } from "react-icons/md";
+import { MdKeyboardArrowRight, MdNotificationsActive } from "react-icons/md";
 import NotificationComponent from "./Notification.jsx";
 import Typewriter from "./TypeWriter.jsx";
 import { RiRobot2Line } from "react-icons/ri";
 import ThemeToggle from "./Theme.jsx";
+import { IoSettingsOutline } from "react-icons/io5";
 
 const LeftSideBar = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useSelector((store) => store.user);
+  const userId = user?._id;
   const theme = useSelector((store) => store.theme.theme);
   console.log("user->", user);
 
@@ -29,7 +31,7 @@ const LeftSideBar = () => {
     { label: "Home", icon: IoMdHome, to: "/" },
     { label: "Profile", icon: CgProfile, to: `/profile/${user?._id}` },
     { label: "Saved", icon: PiBookmarkSimple, to: `/bookmarks/${user?._id}` },
-    { label: "Settings", icon: IoMdSettings, to: `/setting` },
+
     {
       label: "Notifications",
       icon: MdNotificationsActive,
@@ -59,6 +61,26 @@ const LeftSideBar = () => {
       }
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  const LogoutFromAllDevicesHandler = async () => {
+    try {
+      const res = await axios.post(
+        `${USER_API_END_POINT}/logout-all-devices`,
+        {},
+        {
+          withCredentials: true,
+        },
+      );
+      console.log("res in logout all", res.data.message);
+      if (res?.data?.success) {
+        toast.success(res?.data?.message);
+      } else {
+        toast.error(res?.data?.message);
+      }
+    } catch (error) {
+      console.log("error in logout from all devices", error);
     }
   };
 
@@ -149,6 +171,42 @@ const LeftSideBar = () => {
             >
               Change theme
             </p>
+          </div>
+
+          <div className="relative group">
+            {/* Settings Button */}
+            <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-gray-700">
+              <IoSettingsOutline size={22} />
+
+              <span>Settings</span>
+
+              <MdKeyboardArrowRight className="ml-auto" />
+            </div>
+
+            {/* Hover Popup */}
+            <div className="absolute left-full bottom-0 pl-2 z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200">
+              <div className="w-52 bg-white text-gray-800 shadow-xl border border-gray-200 rounded-xl p-2">
+                <Link
+                  to={`/settings/${userId}`}
+                  className="block p-3 rounded-lg hover:bg-blue-100"
+                >
+                   Change email or password
+                </Link>
+
+                <button
+                  className="border w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl "
+                  onClick={LogoutFromAllDevicesHandler}
+                >
+                  Logout from all devices
+                </button>
+
+                <Link to="/setting/deleteAccount">
+                  <button className="border w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl ">
+                    Delete your account
+                  </button>
+                </Link>
+              </div>
+            </div>
           </div>
         </nav>
       </div>
