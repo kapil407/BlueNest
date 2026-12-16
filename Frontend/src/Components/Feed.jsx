@@ -12,7 +12,7 @@ const Feed = () => {
   const dispatch = useDispatch();
 
   return (
-    <PagePanel fixedHeight>
+    <PagePanel fixedHeight >
       <div className="flex flex-col border-b border-inherit p-4">
         <h1 className="text-2xl font-black">Home</h1>
         <p
@@ -71,7 +71,7 @@ const Feed = () => {
 
       <section
         aria-label="Posts"
-        className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-b-2xl"
+        className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain "
       >
         <CreatePost />
         {tweet?.map((tweet) => (
