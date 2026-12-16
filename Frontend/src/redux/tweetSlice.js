@@ -20,8 +20,11 @@ const tweetSlice = createSlice({
     getIsActive: (state, action) => {
       state.isActive = action.payload;
     },
+    clearTweet:(state,action)=>{
+        state.tweet=null;
+    }
   },
 });
-export const { getMyTweets, getRefresh, getIsActive } =
+export const { getMyTweets, getRefresh, getIsActive ,clearTweet} =
   tweetSlice.actions;
 export default tweetSlice.reducer;

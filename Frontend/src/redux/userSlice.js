@@ -34,6 +34,9 @@ const userSlice = createSlice({
     resetProfile(state) {
       state.profile = state.user;
     },
+    clearUser:(state,action)=>{
+        state.user=null;
+    },
 
     followingUpdate: (state, action) => {
       if (state.user?.following?.includes(action.payload)) {
@@ -54,6 +57,6 @@ export const {
   followingUpdate,
   getBookMarksIds,
   resetProfile,
-  getSearchedUser
+  getSearchedUser,clearUser
 } = userSlice.actions;
 export default userSlice.reducer;

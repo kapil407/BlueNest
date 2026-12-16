@@ -7,8 +7,8 @@ import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { USER_API_END_POINT } from "../Utils/constant.js";
 import { toast } from "react-hot-toast";
-import { getMyProfile, getOtherUsers, getUser } from "../redux/userSlice.js";
-import { getMyTweets } from "../redux/tweetSlice.js";
+import { clearUser, getMyProfile, getOtherUsers, getUser } from "../redux/userSlice.js";
+import { clearTweet, getMyTweets } from "../redux/tweetSlice.js";
 import { IoMdSettings } from "react-icons/io";
 import { MdKeyboardArrowRight, MdNotificationsActive } from "react-icons/md";
 import NotificationComponent from "./Notification.jsx";
@@ -80,6 +80,10 @@ const LeftSideBar = () => {
       console.log("res in logout all", res.data.message);
       if (res?.data?.success) {
         setFlag(true);
+         dispatch(getMyTweets(null));
+      dispatch(getUser(null));
+      dispatch(getMyProfile(null));
+      dispatch(getOtherUsers(null));
         toast.success(res?.data?.message);
       } else {
         toast.error(res?.data?.message);
