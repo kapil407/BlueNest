@@ -55,7 +55,7 @@ const Home = () => {
       >
         <div className="mx-auto grid h-full w-full max-w-[1660px] grid-cols-[minmax(260px,1fr)_760px_minmax(260px,1fr)]">
           <aside
-            className={`h-screen border-r px-3 py-4 block ${
+            className={`h-screen border-r px-3 py-1 block ${
               theme == "light"
                 ? "border-slate-800 bg-slate-950/90 "
                 : "border-horizon/60"
@@ -73,7 +73,7 @@ const Home = () => {
           </main>
 
           <aside
-            className={`h-screen border-l py-4 pl-8 pr-4 block ${
+            className={`h-screen border-l py-1 pl-8 pr-4 block ${
               theme == "light"
                 ? "border-slate-800 bg-slate-950/70"
                 : "border-horizon/60"
