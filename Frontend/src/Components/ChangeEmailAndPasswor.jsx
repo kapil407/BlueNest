@@ -78,7 +78,7 @@ const ChangeEmailAndPasswordComponent = () => {
         }}
       >
         <div className="flex items-center gap-3 py-2 w-full border-b px-2 h-[20%] border-slate-700 text-2xl font-black ">
-          <Link to={`/setting`}>
+          <Link to={`/`}>
             <FaLongArrowAltLeft size={20} className="cursor-pointer " />
           </Link>
           <h1>Settings</h1>

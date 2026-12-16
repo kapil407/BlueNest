@@ -32,7 +32,7 @@ const DeleteAccountComponent = () => {
   return (
     <>
       <div className=" fixed w-[72%] h-full insite-0 z-50 backdrop-blur-sm ">
-        <Link to="/setting" className="flex items-center">
+        <Link to="/" className="flex items-center">
           <FaLongArrowAltLeft className="ml-4 mt-4 cursor-pointer" size={25} />
           <p>Back</p>
         </Link>
