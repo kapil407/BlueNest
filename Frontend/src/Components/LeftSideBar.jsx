@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { CgProfile } from "react-icons/cg";
 import { IoMdHome, IoMdLogOut } from "react-icons/io";
 import { PiBookmarkSimple } from "react-icons/pi";
@@ -63,6 +63,10 @@ const LeftSideBar = () => {
       console.log(error);
     }
   };
+  const [flag,setFlag]=useState(false);
+  useEffect(()=>{
+    console,log('log-out from all devices ');
+  },[flag])
 
   const LogoutFromAllDevicesHandler = async () => {
     try {
@@ -75,6 +79,7 @@ const LeftSideBar = () => {
       );
       console.log("res in logout all", res.data.message);
       if (res?.data?.success) {
+        setFlag(true);
         toast.success(res?.data?.message);
       } else {
         toast.error(res?.data?.message);
