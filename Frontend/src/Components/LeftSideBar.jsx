@@ -65,7 +65,7 @@ const LeftSideBar = () => {
   };
   const [flag,setFlag]=useState(false);
   useEffect(()=>{
-    console,log('log-out from all devices ');
+    console.log('log-out from all devices ');
   },[flag])
 
   const LogoutFromAllDevicesHandler = async () => {
