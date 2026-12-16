@@ -50,12 +50,13 @@ const ChangeEmailAndPasswordComponent = () => {
 
   // console.log("theme",settingImage.webp);
   return (
-    <div
-      className={`fixed h-full bg-slate-950/90  w-full flex flex-col text-white  items-center justify-center
+    <div className="flex h-full w-full bg-slate-950/90 items-center justify-center">
+      <div
+      className={`fixed h-full bg-slate-950/90  w-[70%] flex flex-col text-white  items-center justify-center
         ${islight ? " text-white " : " text-lg "}
         `}
     >
-      <h1 className="text-xl mb-[3%] font-bold bg-cover bg-center bg-clip-text text-transparent">
+      <h1 className="text-xl mb-[3%] font-bold bg-cover bg-center ">
         Manage your email, password
       </h1>
       <div
@@ -92,6 +93,7 @@ const ChangeEmailAndPasswordComponent = () => {
           </button>
         </div>
       </div>
+    </div>
     </div>
   );
 };
