@@ -30,7 +30,7 @@ const LeftSideRemmi = () => {
           <div className={`w-45 p-6 rounded-full animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
             {/* Home */}
           </div>
-            <div className={`w-55 h-30 p-6 rounded-xl animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
+            <div className={`w-55 h-30 p-6 mt-4 rounded-xl animate-pulse ${theme=="light"?"bg-gray-700":"bg-gray-400"}`}>
             {/* Home */}
           </div>
         </div>
