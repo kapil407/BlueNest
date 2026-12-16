@@ -42,7 +42,7 @@ Designed a responsive Tailwind CSS UI
 🎨 Modern UI
 Responsive, elegant design with Tailwind CSS
 
-✨ Remmi effect
+✨ Shimmer effect
 
 Built a reusable animated feed skeleton (Remmi effect) with theme 
 support to optimize user experience during data fetching.
