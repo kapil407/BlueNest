@@ -154,7 +154,43 @@ const LeftSideBar = () => {
             );
           })}
 
-          <div
+         
+          <div className="relative group">
+            {/* Settings Button */}
+            <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-gray-700">
+              <IoSettingsOutline size={22} />
+
+              <span>Settings</span>
+
+              <MdKeyboardArrowRight className="ml-auto" />
+            </div>
+
+            {/* Hover Popup */}
+            <div className="absolute left-full bottom-0 pl-2 z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200">
+              <div className="w-52 bg-white/5 shadow-xl border border-slate-800 rounded-xl p-2">
+                <Link
+                  to={`/settings/${userId}`}
+                  className="block py-3 px-5 backdrop-blur-sm border border-slate-800 rounded-3xl hover:bg-blue-400"
+                >
+                   Change email or password
+                </Link>
+
+                <button
+                  className="border w-full border-slate-800 py-3 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm cursor-pointer rounded-3xl "
+                  onClick={LogoutFromAllDevicesHandler}
+                >
+                  Logout from all devices
+                </button>
+
+                <Link to="/setting/deleteAccount">
+                  <button className="border w-full border-slate-800 px-8 py-3 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm  cursor-pointer rounded-3xl ">
+                    Delete your account
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+           <div
             className={`group relative z-10 mb-1 w-full flex h-14 items-center gap-4 rounded-2xl px-4 text-lg font-bold transition-all duration-300 ease-out hover:translate-x-1 active:scale-[0.98] ${
               isLight
                 ? " hover:bg-slate-100/80 hover:text-slate-950"
@@ -173,41 +209,6 @@ const LeftSideBar = () => {
             </p>
           </div>
 
-          <div className="relative group">
-            {/* Settings Button */}
-            <div className="flex items-center gap-3 p-3 rounded-lg cursor-pointer hover:bg-gray-700">
-              <IoSettingsOutline size={22} />
-
-              <span>Settings</span>
-
-              <MdKeyboardArrowRight className="ml-auto" />
-            </div>
-
-            {/* Hover Popup */}
-            <div className="absolute left-full bottom-0 pl-2 z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200">
-              <div className="w-52 bg-white text-gray-800 shadow-xl border border-gray-200 rounded-xl p-2">
-                <Link
-                  to={`/settings/${userId}`}
-                  className="block p-3 rounded-lg hover:bg-blue-100"
-                >
-                   Change email or password
-                </Link>
-
-                <button
-                  className="border w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl "
-                  onClick={LogoutFromAllDevicesHandler}
-                >
-                  Logout from all devices
-                </button>
-
-                <Link to="/setting/deleteAccount">
-                  <button className="border w-full border-slate-800 p-2 mx-4 bg-transparent hover:bg-blue-400 backdrop-blur-sm text-black cursor-pointer rounded-3xl ">
-                    Delete your account
-                  </button>
-                </Link>
-              </div>
-            </div>
-          </div>
         </nav>
       </div>
 
