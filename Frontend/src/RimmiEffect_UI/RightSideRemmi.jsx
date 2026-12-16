@@ -5,7 +5,7 @@ const RightSideRemmi = () => {
   return (
     <>
       <div
-        className={`w-[18%] flex flex-col  h-screen ${theme == "light" ? "bg-slate-950/30" : "bg-white"}`}
+        className={`w-[70%] px-2 py-2 rounded-2xl border border-slate-600 flex flex-col  h-screen ${theme == "light" ? "bg-slate-950/30" : "bg-white"}`}
       >
         {/* rightside bar */}
         <div className={` p-6 w-45 rounded-full animate-pulse p-2 mb-2 mt-1 ${theme=="light"?"bg-gray-700 border-gray-700":"bg-gray-400 border-gray-400"}`}></div>
