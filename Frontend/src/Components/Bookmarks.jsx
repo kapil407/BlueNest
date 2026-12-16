@@ -49,7 +49,7 @@ const Bookmarks = () => {
         className={`sticky top-0 z-20 rounded-t-2xl border-b border-inherit px-4 py-4 backdrop-blur-xl ${
           isLight
             ? "bg-slate-900/90"
-            : "bg-white/90"
+            : "bg-cloud/95"
         }`}
       >
         <div className="flex gap-4">

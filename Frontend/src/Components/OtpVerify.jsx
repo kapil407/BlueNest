@@ -81,7 +81,7 @@ function OtpVerify() {
       className={`min-h-screen w-full overflow-hidden py-5 px-6 ${
         theme == "light"
           ? "bg-[radial-gradient(circle_at_top_left,#0f2d47_0,#020617_44%,#0f172a_100%)] text-slate-100 "
-          : "bg-[radial-gradient(circle_at_top_left,#dbeafe_0,#f8fafc_38%,#eef2ff_100%)] text-slate-950"
+          : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex min-h-[calc(100vh-2.5rem)] w-full max-w-6xl flex-col">
@@ -116,7 +116,7 @@ function OtpVerify() {
             className={`mx-auto w-full max-w-md rounded-[1.5rem] border shadow-2xl p-7 ${
               theme == "light"
                 ? "border-slate-800/80 bg-slate-950/85 shadow-black/45 "
-                : "border-white/80 bg-white/80 shadow-sky-900/10"
+                : "border-horizon bg-cloud/90 shadow-sky-900/10"
             }`}
           >
             <div className="mb-7 text-center">

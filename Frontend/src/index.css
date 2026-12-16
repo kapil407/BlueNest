@@ -1,4 +1,25 @@
 @import "tailwindcss";
+@theme {
+  --color-mist: #eaf3ff;
+  --color-cloud: #f8fbff;
+  --color-horizon: #cfdef1;
+}
+
+@layer components {
+  .light-canvas {
+    background:
+      radial-gradient(ellipse at 0% 0%, #cce7ff, transparent 58%),
+      radial-gradient(ellipse at 100% 100%, #dcdfff, transparent 55%),
+      linear-gradient(135deg, #e8f3ff, #f3f8ff 55%, #e8f2ff);
+    color: #172c48;
+  }
+
+  .light-panel {
+    background-color: var(--color-cloud);
+    border-color: var(--color-horizon);
+    box-shadow: 0 6px 24px rgb(49 94 155 / 7%);
+  }
+}
 /* @plugin "daisyui"; */
 
 /* Thin scrollbar style */
@@ -21,7 +42,7 @@
 
 html,
 body {
-  background-color: #f0f2f5;
+  background-color: var(--color-mist);
 }
 
 #root {

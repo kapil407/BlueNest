@@ -82,11 +82,11 @@ const EditeProfile = () => {
         </h1>
        
       <div
-        className={`flex-1 text-black h-[60%] border justify-center bg-center bg-cover ml-[30%] mt-[5%] items-center fixed rounded-2xl w-[40%] `}
-        style={{backgroundImage:`url(/edite3.jpg)`}}
+        className={`flex-1 ${theme === "light" ? "text-white" : "light-panel"} h-[60%] border justify-center bg-center bg-cover ml-[30%] mt-[5%] items-center fixed rounded-2xl w-[40%] `}
+        style={theme === "light" ? { backgroundImage: "url(/edite3.jpg)" } : undefined}
       
       > 
-        <div className="m-8 w-[80%] p-2 text-xl font-bold text-white">
+        <div className="m-8 w-[80%] p-2 text-xl font-bold">
           <input
             type="text"
             placeholder="Enter firstName"

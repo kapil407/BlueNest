@@ -7,14 +7,14 @@ const FeedRemmi = () => {
     <div
       role="status"
       aria-label="Loading feed"
-      className={`h-full w-full py-4 ${isDark ? "bg-slate-950/90" : "bg-slate-100/90"}`}
+      className={`h-full w-full py-1 ${isDark ? "bg-slate-950/90" : "bg-transparent"}`}
     >
       <div
         aria-hidden="true"
         className={`flex h-full flex-col overflow-hidden rounded-2xl border *:shrink-0 ${
           isDark
             ? "border-slate-700 bg-slate-900/90 text-slate-400/25"
-            : "border-slate-200 bg-slate-50/90 text-slate-500/20"
+            : "light-panel text-blue-900/15"
         }`}
       >
         <div className="border-b border-inherit p-4">

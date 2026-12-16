@@ -42,7 +42,7 @@ function RightSideBar({ otherUsers }) {
         className={`sticky top-4 z-10 flex items-center gap-3 rounded-2xl border px-4 py-3 ${
           isLight
             ? "border-slate-800 bg-slate-900 text-slate-100 "
-            : "border-slate-200 bg-white text-slate-950 shadow-sm"
+            : "light-panel"
         }`}
       >
         <IoSearch size={22} className={isLight ? "text-slate-400" : "text-slate-500"} />
@@ -59,7 +59,7 @@ function RightSideBar({ otherUsers }) {
     className={`rounded-3xl border p-4 ${
       isLight
         ? "border-slate-800 bg-slate-900/70 "
-        : "border-slate-200 bg-white shadow-sm"
+        : "light-panel"
     }`}
   >
     <div className="mb-3 flex items-center justify-between">
@@ -80,7 +80,7 @@ function RightSideBar({ otherUsers }) {
           className={`flex items-center justify-between gap-3 rounded-2xl p-2 ${
             isLight
               ? "hover:bg-slate-800"
-              : "hover:bg-slate-100"
+              : "hover:bg-mist"
           }`}
         >
           <div className="flex min-w-0 items-center gap-3">
@@ -135,7 +135,7 @@ function RightSideBar({ otherUsers }) {
         className={`rounded-3xl border p-4 ${
           isLight
             ?  "border-slate-800 bg-slate-900/70 "
-            : "border-slate-200 bg-white shadow-sm"
+            : "light-panel"
         }`}
       >
         <div className="mb-3">
@@ -150,7 +150,7 @@ function RightSideBar({ otherUsers }) {
             <div
               key={otherUser?._id}
               className={`flex items-center justify-between gap-3 rounded-2xl p-2 transition ${
-                isLight ? "hover:bg-slate-800" : "hover:bg-slate-100 "
+                isLight ? "hover:bg-slate-800" : "hover:bg-mist "
               }`}
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -199,7 +199,7 @@ function RightSideBar({ otherUsers }) {
         className={`rounded-3xl border p-4 ${
           isLight
             ? "border-slate-800 bg-slate-900/70 "
-            : "border-slate-200 bg-white shadow-sm"
+            : "light-panel"
         }`}
       >
         <h2 className="font-black">Trending</h2>

@@ -44,10 +44,10 @@ const Home = () => {
         className={`h-screen w-full overflow-hidden ${
           theme == "light"
             ? "bg-slate-950 text-slate-100 "
-            : "bg-slate-100 text-slate-950"
+            : "bg-transparent"
         }`}
         style={{
-          backgroundImage: "url(/BackgroundImageForWholeApp.jpg)",
+          backgroundImage: theme === "light" ? "url(/BackgroundImageForWholeApp.jpg)" : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -58,7 +58,7 @@ const Home = () => {
             className={`h-screen border-r px-3 py-4 block ${
               theme == "light"
                 ? "border-slate-800 bg-slate-950/90 "
-                : "border-slate-200 bg-white/80"
+                : "border-horizon/60"
             }`}
           >
             <Suspense fallback={<LeftSideRemmi />}>
@@ -76,7 +76,7 @@ const Home = () => {
             className={`h-screen border-l py-4 pl-8 pr-4 block ${
               theme == "light"
                 ? "border-slate-800 bg-slate-950/70"
-                : " border-slate-200 bg-white/60"
+                : "border-horizon/60"
             }`}
           >
             <Suspense fallback={<RightSideRemmi />}>

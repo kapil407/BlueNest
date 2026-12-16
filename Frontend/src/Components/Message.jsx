@@ -104,7 +104,7 @@ const Message = () => {
     <div className="fixed inset-y-0 left-1/2 z-10 flex max-w-3xl -translate-x-1/2 flex-col border-x border-gray-700 bg-white shadow-xl h-screen w-[55%]">
       {/* Header */}
       <div
-        className={`flex items-center gap-3 border-b px-4 py-3 ${theme == "light" ? " border-gray-700 bg-black text-white" : "border-gray-200 bg-white text-gray-950"}`}
+        className={`flex items-center gap-3 border-b px-4 py-3 ${theme == "light" ? " border-gray-700 bg-black text-white" : "border-horizon bg-cloud text-gray-950"}`}
       >
         <Link
           to={`/profile/${targetUser?._id}`}
@@ -132,7 +132,7 @@ const Message = () => {
 
       {/* Chat Messages */}
       <div
-        className={`custom-scrollbar flex-1 overflow-auto px-4 py-5 ${theme == "light" ? "bg-gray-950" : "bg-gray-50"}`}
+        className={`custom-scrollbar flex-1 overflow-auto px-4 py-5 ${theme == "light" ? "bg-gray-950" : "bg-mist"}`}
       >
         {array &&
           array?.map((msg, idx) => {
@@ -149,7 +149,7 @@ const Message = () => {
                       ? "rounded-br-md bg-blue-400 text-slate-800 font-black text-xl"
                       : theme == "light"
                         ? "rounded-bl-md bg-gray-800  text-slate-400 font-black "
-                        : "rounded-bl-md bg-gray-800 text-white ring-1 font-black ring-gray-200"
+                        : "rounded-bl-md bg-cloud text-slate-900 ring-1 font-black ring-horizon"
                   }`}
                 >
                   <div className="break-words whitespace-pre-wrap text-xl leading-relaxed">
@@ -161,7 +161,7 @@ const Message = () => {
                         ? "text-white"
                         : theme == "light"
                           ? "text-blue-400"
-                          : "text-slate-200"
+                          : "text-slate-600"
                     }`}
                   >
                     {formatMessageTime(msg.createdAt)}
@@ -175,14 +175,14 @@ const Message = () => {
 
       {/* Input Box */}
       <div
-        className={`flex items-center gap-1 border-t px-4 py-3 ${theme == "light" ? "border-gray-700 bg-black" : "border-gray-200 bg-white"}`}
+        className={`flex items-center gap-1 border-t px-4 py-3 ${theme == "light" ? "border-gray-700 bg-black" : "border-horizon bg-cloud"}`}
       >
         <input
           type="text"
           value={Message}
           onChange={(e) => setmessage(e.target.value)}
           placeholder="Write the message"
-          className={`h-12 flex-1 rounded-full border px-5 outline-none transition focus:ring-2 focus:ring-blue-500 ${theme == "light" ? "border-gray-700 font-black bg-gray-900 text-white placeholder:text-gray-500 " : "border-gray-200  bg-gray-50 text-gray-950 border-slate-700 placeholder:text-gray-800 font-black"}`}
+          className={`h-12 flex-1 rounded-full border px-5 outline-none transition focus:ring-2 focus:ring-blue-500 ${theme == "light" ? "border-gray-700 font-black bg-gray-900 text-white placeholder:text-gray-500 " : "border-horizon bg-white text-slate-900 placeholder:text-gray-800 font-black"}`}
         />
         <button
           type="button"

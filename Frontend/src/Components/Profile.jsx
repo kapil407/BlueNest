@@ -137,7 +137,7 @@ function Profile() {
         className={`sticky top-0 z-20 rounded-t-2xl border-inherit flex items-center border-b px-4 py-3 backdrop-blur-xl ${
           theme == "light"
             ? "bg-slate-900/90"
-            : "bg-white/90"
+            : "bg-cloud/95"
         }`}
       >
         <Link

@@ -86,7 +86,7 @@ const Signup = () => {
       className={`h-screen w-full overflow-hidden py-4 px-8 ${
         theme == "light"
           ? " bg-[radial-gradient(circle_at_top_left,#0f2d47_0,#020617_42%,#0f172a_100%)] text-white"
-          : "bg-[radial-gradient(circle_at_top_left,#dbeafe_0,#f8fafc_35%,#eef2ff_100%)] text-slate-950"
+          : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-center">
@@ -94,7 +94,7 @@ const Signup = () => {
           className={`grid max-h-full w-full overflow-hidden rounded-[1.5rem] border shadow-2xl grid-cols-[0.95fr_1.05fr] ${
             theme == "light"
               ? "border-slate-800/80 bg-slate-950/80 shadow-black/40 "
-              : "border-white/80 bg-white/75 shadow-sky-900/10"
+              : "border-horizon bg-cloud/90 shadow-sky-900/10"
           }`}
         >
           <div

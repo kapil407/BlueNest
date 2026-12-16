@@ -10,14 +10,6 @@ const ThemeToggle = () => {
   );
 
   useEffect(() => {
-    if (localTheme === "dark") {
-      document.body.style.background = "black";
-      document.body.style.color = "white";
-    } else {
-      document.body.style.background = "white";
-      document.body.style.color = "black";
-    }
-
     localStorage.setItem("theme", localTheme);
     dispatch(setTheme(localTheme)); //  plain value
   }, [localTheme, dispatch]);
@@ -33,7 +25,7 @@ const ThemeToggle = () => {
         className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1D9BF0] text-white shadow-xl shadow-sky-500/30 transition hover:bg-sky-500"
         aria-label="Toggle theme"
       >
-        {localTheme === "light" ? (
+        {localTheme === "dark" ? (
           <MdDarkMode size={22} />
         ) : (
           <MdLightMode size={22} />

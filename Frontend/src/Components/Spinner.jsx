@@ -3,7 +3,7 @@ import { ClipLoader } from "react-spinners";
 
 const Spinner = () => {
   return (
-    <div className="h-screen flex items-center justify-center animate-pulse bg-zinc-900">
+    <div className="h-screen flex items-center justify-center animate-pulse bg-transparent">
       <ClipLoader color="#1D9BF0" size={70} />
     </div>
   );

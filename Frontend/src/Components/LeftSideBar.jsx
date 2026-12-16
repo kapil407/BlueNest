@@ -105,8 +105,8 @@ const LeftSideBar = () => {
 
   return (
     <div
-      className={`flex h-full w-[70%] px-2 py-2 rounded-2xl bg-white/5 flex-col justify-between
-    ${isLight ? " bg-white/5 text-white border border-slate-700" : "bg-white text-slate-950 border border-slate-200"}`}
+      className={`flex h-full w-[70%] px-2 py-2 rounded-2xl flex-col justify-between
+    ${isLight ? " bg-white/5 text-white border border-slate-700" : "light-panel border"}`}
     >
       <div>
         <Link
@@ -123,7 +123,7 @@ const LeftSideBar = () => {
               <Typewriter word="BlueNest" speedText={500} className="text-xl" />
             </h1>
             <p
-              className={`text-xs  mb-2 fixed ${isLight ? "text-slate-500" : "text-slate-400"}`}
+              className={`text-xs  mb-2 fixed ${isLight ? "text-slate-500" : "text-slate-600"}`}
             >
               Social space
             </p>
@@ -146,10 +146,10 @@ const LeftSideBar = () => {
                 to={item.to}
                 className={`group relative z-10 w-full flex h-14 items-center gap-4 rounded-2xl px-4 text-lg font-bold transition-all duration-300 ease-out hover:translate-x-1 active:scale-[0.98] ${
                   active
-                    ? "text-white"
+                    ? (isLight ? "text-white" : "bg-blue-600 text-white")
                     : isLight
                       ? "text-slate-300 hover:bg-slate-100/80 hover:text-slate-950"
-                      : "text-slate-700 hover:bg-slate-900/80 hover:text-white"
+                      : "text-slate-700 hover:bg-mist hover:text-blue-800"
                 }`}
               >
                 <Icon
@@ -166,7 +166,7 @@ const LeftSideBar = () => {
          
           <div className="relative group">
             {/* Settings Button */}
-            <div className="flex items-center gap-4 px-4 py-3 rounded-lg cursor-pointer hover:bg-gray-700">
+            <div className="flex items-center gap-4 px-4 py-3 rounded-lg cursor-pointer hover:bg-sky-500/10">
               <IoSettingsOutline size={22} />
 
               <span className="text-lg font-bold">Settings</span>
@@ -176,23 +176,23 @@ const LeftSideBar = () => {
 
             {/* Hover Popup */}
             <div className="absolute left-full bottom-0 pl-2 z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200">
-              <div className="w-52 bg-white/5 shadow-xl border flex flex-col  justify-center border-slate-800 rounded-xl p-2 gap-3">
+              <div className={`w-52 shadow-xl border flex flex-col justify-center rounded-xl p-2 gap-3 ${isLight ? "bg-slate-900 border-slate-800" : "light-panel"}`}>
                 <Link
                   to={`/settings/${userId}`}
-                  className="block py-2 px-2 backdrop-blur-sm border border-slate-800 rounded-3xl hover:bg-blue-400"
+                  className="block py-2 px-2 backdrop-blur-sm border border-inherit rounded-3xl hover:bg-sky-500/10"
                 >
                    Update email password
                 </Link>
 
                 <button
-                  className="border w-full border-slate-800 py-2  bg-transparent hover:bg-blue-400 backdrop-blur-sm cursor-pointer rounded-3xl "
+                  className="border w-full border-inherit py-2 bg-transparent hover:bg-sky-500/10 backdrop-blur-sm cursor-pointer rounded-3xl "
                   onClick={LogoutFromAllDevicesHandler}
                 >
                   Logout from all devices
                 </button>
 
                 <Link to="/setting/deleteAccount">
-                  <button className="border w-full border-slate-800 px-2 py-2  bg-transparent hover:bg-blue-400 backdrop-blur-sm  cursor-pointer rounded-3xl ">
+                  <button className="border w-full border-inherit px-2 py-2 bg-transparent hover:bg-sky-500/10 backdrop-blur-sm  cursor-pointer rounded-3xl ">
                     Delete your account
                   </button>
                 </Link>
@@ -203,7 +203,7 @@ const LeftSideBar = () => {
             className={`group relative z-10 mb-1 w-full flex h-14 items-center gap-4 rounded-2xl px-4 text-lg font-bold transition-all duration-300 ease-out hover:translate-x-1 active:scale-[0.98] ${
               isLight
                 ? " hover:bg-slate-100/80 hover:text-slate-950"
-                : " hover:bg-slate-900/80 hover:text-white"
+                : " hover:bg-mist hover:text-blue-800"
             }`}
           >
             <ThemeToggle />
@@ -211,7 +211,7 @@ const LeftSideBar = () => {
               className={`${
                 isLight
                   ? "text-slate-300 hover:text-slate-950"
-                  : "text-slate-700 hover:text-white "
+                  : "text-slate-700 group-hover:text-blue-800 "
               }`}
             >
               Change theme
@@ -223,7 +223,7 @@ const LeftSideBar = () => {
 
       <div
         className={`rounded-3xl w-full p-3 ${
-          isLight ? " bg-slate-800 " : "bg-slate-200"
+          isLight ? " bg-slate-800 " : "bg-mist"
         }`}
       >
         <div className="mb-4  flex  items-center gap-3">
@@ -241,7 +241,7 @@ const LeftSideBar = () => {
               {user?.firstName || "BlueNest"}
             </h2>
             <p
-              className={`truncate text-sm ${isLight ? "text-slate-500" : "text-slate-400"}`}
+              className={`truncate text-sm ${isLight ? "text-slate-500" : "text-slate-600"}`}
             >
               @{user?.userName || "user"}
             </p>

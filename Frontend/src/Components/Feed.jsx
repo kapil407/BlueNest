@@ -12,7 +12,7 @@ const Feed = () => {
   const dispatch = useDispatch();
 
   return (
-    <PagePanel>
+    <PagePanel fixedHeight>
       <div className="flex flex-col border-b border-inherit p-4">
         <h1 className="text-2xl font-black">Home</h1>
         <p
@@ -26,8 +26,8 @@ const Feed = () => {
       </div>
 
       <div
-        className={`sticky top-0 z-30 grid grid-cols-2 border-b border-inherit backdrop-blur-xl ${
-          isLight ? "bg-slate-900/90" : "bg-white/90"
+        className={`grid grid-cols-2 border-b border-inherit ${
+          isLight ? "bg-slate-900/90" : "bg-cloud/95"
         }`}
       >
         <button
@@ -71,9 +71,14 @@ const Feed = () => {
 
       <CreatePost />
 
-      {tweet?.map((tweet) => (
-        <Tweets key={tweet?._id} tweet={tweet} />
-      ))}
+      <section
+        aria-label="Posts"
+        className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-b-2xl"
+      >
+        {tweet?.map((tweet) => (
+          <Tweets key={tweet?._id} tweet={tweet} />
+        ))}
+      </section>
     </PagePanel>
   );
 };
