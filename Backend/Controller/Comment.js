@@ -63,7 +63,7 @@ export const DeleteComment = async (req, res) => {
         .json({ message: "comment is not found", success: false });
     }
 
-    if (comment.user.toString() !== req.userId.toString()) {
+    if (comment.user.toString() !== req.user.toString()) {
       return res.status(403).json({
         message: "You are not authorized to delete this comment",
         success: false,
